@@ -170,3 +170,19 @@
 .cover p { font-size: clamp(1rem, 1.25vw, 1.3rem); line-height: 1.45; color: rgba(255, 255, 255, .8); max-width: 34ch; }
 .cover .btn { background: var(--red); border-color: var(--red); color: #fff; } .cover .btn:hover { background: #fff; border-color: #fff; color: #1a1213; }
 @media (max-aspect-ratio: 1/1) { .cover-text { top: auto; bottom: max(6svh, 28px); translate: none; right: var(--pad, 18px); max-width: none; gap: 14px; } .cover h1 { font-size: clamp(2rem, 11vw, 5rem); } }
+
+/* Легенди на телефоні: блоки в потоці, а не поверх одне одного — назва бренду над фото не ховається, усі моделі видно (Алекс 30.11) */
+@media (max-width: 860px) {
+  .flag { height: auto; min-height: 0; display: flex; flex-direction: column; padding: calc(var(--top-h, 74px) + 18px) var(--pad) 26px; }
+  .flag-head, .flag-word, .flag-info, .flag-buy, .flag-tabs { position: relative; inset: auto; translate: none; max-width: none; }
+  .flag-word { margin-top: 18px; line-height: .8; text-align: center; color: rgba(255, 255, 255, .24); }
+  .flag-pic { position: relative; left: auto; top: auto; translate: none; width: 100%; height: min(46svh, 92vw); margin-top: -5vw; }
+  .flag-info { margin-top: 8px; } .flag-buy { margin-top: 20px; }
+  .flag-tabs { margin-top: 22px; flex-wrap: wrap; overflow: visible; gap: 2px 18px; padding-top: 10px; }
+  .flag-tabs button[aria-pressed="true"] { box-shadow: none; text-decoration: underline 2px; text-underline-offset: 7px; }
+  .flag-tabs a { display: inline-grid; margin: 6px 0 0; padding: 0 18px; min-height: 40px; border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 999px; text-decoration: none; }
+  .flag-buy b { white-space: normal; font-size: clamp(1.1rem, 5.2vw, 1.4rem); } .flag-buy .btn { padding: 0 24px; }
+}
+/* Комп'ютер: 8 моделей + «Усі N товарів» мають влазити в рядок без обрізання */
+@media (min-width: 861px) { .flag-tabs { gap: clamp(12px, 1.7vw, 30px); } .flag-tabs button, .flag-tabs a { font-size: clamp(.86rem, 1.05vw, 1rem); } }
+@media (min-width: 861px) and (max-width: 1240px) { .flag-tabs { flex-wrap: wrap; row-gap: 0; overflow: visible; } .flag-info, .flag-buy { bottom: 168px; } .flag-tabs button[aria-pressed="true"] { box-shadow: none; text-decoration: underline 2px; text-underline-offset: 7px; } }

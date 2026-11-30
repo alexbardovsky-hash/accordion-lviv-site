@@ -2,7 +2,7 @@
    камера летить до нього в 3D і панель показує комплектуючі цього вузла; далі порада, комісійний, ремонт і комплектуючі, партнери. Малює app.js → home(), тут розмітка й поведінка.
    Прольоти з 3D-моделі: tools/m3d/fly3.sh → tools/m3d/fly3_web.py, scenes/fly/model/<вузол>_<d|m>[_back].mp4 (старі: scenes/fly/web). */
 window.ACC_HOME = (() => {
-  const VID = 'scenes/fly/model/', VER = '?v=2';
+  const VID = 'scenes/fly/model/', VER = '?v=3';
   // Точки в пікселях вирізаного фото виробника (1727×1228); де воно лежить у кадрі — tools/fly_frames.py (frames.json).
   const CUT = [1727, 1228], PLACE = { d: [.159896, .17739, .530208, .665441], m: [.110294, .303125, .780331, .314063] }, FRAME = { d: [1920, 1088], m: [1088, 1920] };
   const NODES = [['buttons', 5, 320, 900, 'l m'], ['registers', 26, 470, 640, 'l'], ['grille', 19, 690, 900, 'r'], ['bellows', 11, 1211, 330, 'r m'], ['bass', 7, 1520, 690, 'r m'], ['strap', /^(Ремені|Straps)/i, 420, 130, 'l']];
@@ -153,7 +153,7 @@ window.ACC_HOME = (() => {
         const d = dots[i]; let ring = 0;
         const tick = () => { d.style.setProperty('--p', Math.max(.04, got.get(N[i].k) || 0)); ring = requestAnimationFrame(tick); };
         const wait = calm ? 0 : setTimeout(() => { el.classList.add('is-wait'); d.classList.add('busy'); d.setAttribute('aria-busy', 'true'); tick(); }, 90);
-        const v = calm ? null : await Promise.race([load(N[i].k).catch(() => null), new Promise(ok => setTimeout(ok, 6000, null))]);   // повільний інтернет: показуємо деталі без польоту
+        const v = calm ? null : await Promise.race([load(N[i].k).catch(() => null), new Promise(ok => setTimeout(ok, 12000, null))]);   // дуже повільний інтернет: після 12 с показуємо деталі без польоту (кільце показує, скільки лишилось)
         clearTimeout(wait); cancelAnimationFrame(ring); el.classList.remove('is-wait'); d.classList.remove('busy'); d.removeAttribute('aria-busy');
         if (ac.signal.aborted) return;
         // Проліт на весь екран: сцену ставимо рівно під верх вікна, щоб шапка не накривала заголовок панелі (Алекс 28.11).
