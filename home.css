@@ -186,3 +186,7 @@
 /* Комп'ютер: 8 моделей + «Усі N товарів» мають влазити в рядок без обрізання */
 @media (min-width: 861px) { .flag-tabs { gap: clamp(12px, 1.7vw, 30px); } .flag-tabs button, .flag-tabs a { font-size: clamp(.86rem, 1.05vw, 1rem); } }
 @media (min-width: 861px) and (max-width: 1240px) { .flag-tabs { flex-wrap: wrap; row-gap: 0; overflow: visible; } .flag-info, .flag-buy { bottom: 168px; } .flag-tabs button[aria-pressed="true"] { box-shadow: none; text-decoration: underline 2px; text-underline-offset: 7px; } }
+/* Мозаїка (Алекс 01.12): комісійний відділ нижче, під комплектуючими, на всю ширину; порада теж на всю ширину; кнопок-розділів під мозаїкою немає */
+.bento .t-e { grid-column: 1 / -1; }
+.bento .t-f.t-wide { grid-column: 1 / -1; min-height: clamp(220px, 30svh, 320px); }
+@media (min-width: 861px) { .bento .t-f.t-wide img { width: auto; height: 130%; right: 4%; top: -15%; } .bento .t-f.t-wide::after { inset: 0 40% 0 0; background: linear-gradient(90deg, #efe8e1 55%, transparent); } }

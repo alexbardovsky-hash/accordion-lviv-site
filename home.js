@@ -2,7 +2,7 @@
    камера летить до нього в 3D і панель показує комплектуючі цього вузла; далі порада, комісійний, ремонт і комплектуючі, партнери. Малює app.js → home(), тут розмітка й поведінка.
    Прольоти з 3D-моделі: tools/m3d/fly3.sh → tools/m3d/fly3_web.py, scenes/fly/model/<вузол>_<d|m>[_back].mp4 (старі: scenes/fly/web). */
 window.ACC_HOME = (() => {
-  const VID = 'scenes/fly/model/', VER = '?v=3';
+  const VID = 'scenes/fly/model/', VER = '?v=4';
   // Точки в пікселях вирізаного фото виробника (1727×1228); де воно лежить у кадрі — tools/fly_frames.py (frames.json).
   const CUT = [1727, 1228], PLACE = { d: [.159896, .17739, .530208, .665441], m: [.110294, .303125, .780331, .314063] }, FRAME = { d: [1920, 1088], m: [1088, 1920] };
   const NODES = [['buttons', 5, 320, 900, 'l m'], ['registers', 26, 470, 640, 'l'], ['grille', 19, 690, 900, 'r'], ['bellows', 11, 1211, 330, 'r m'], ['bass', 7, 1520, 690, 'r m'], ['strap', /^(Ремені|Straps)/i, 420, 130, 'l']];
@@ -38,7 +38,6 @@ window.ACC_HOME = (() => {
     const vid = (v, p) => `<video src="scenes/web/${v}-w.mp4" data-poster="scenes/web/${p}-m.webp" muted loop playsinline preload="none" aria-hidden="true"></video>`;   // ролики мозаїки повернуто 28.11
     const pic = n => `<img class="t-pic" src="scenes/still/${n}.webp" srcset="scenes/still/${n}-m.webp 800w, scenes/still/${n}.webp 1600w" sizes="(max-width: 960px) 100vw, 34vw" alt="" loading="lazy">`;   // кадри з 3D-моделі (tools/m3d/stills.py); ШІ-ролики scenes/web прибрано 26.11
     const kom = x.inCat(48).find(p => p.img), st = STAGE.filter(s => prod.get(s.id));
-    const restCats = x.roots.filter(r => ![3, 38, 43, 48].includes(r.id) && count(r.id));
     const brands = Object.entries(x.inCat(43).reduce((o, p) => (p.brand && (o[p.brand] = (o[p.brand] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]);
     const sub = id => cat.get(id) && count(id) ? `<a href="${url(`/c/${id}`)}">${esc(L.pickSub[id] || cat.get(id).name)} <i>${count(id)}</i></a>` : '';
     const pick = (img, h, ids) => `<div class="pk"><a class="pk-go" href="${url(`/c/${ids[0]}`)}" aria-hidden="true" tabindex="-1">${/^m/.test(img) ? `<img class="mk" src="photos/maker_web/${img.slice(1)}.jpg" srcset="photos/maker_web/${img.slice(1)}-m.webp 800w, photos/maker_web/${img.slice(1)}.jpg 1200w, photos/maker_web/${img.slice(1)}-x.jpg 1900w" sizes="(max-width: 960px) 92vw, 46vw" alt="" loading="lazy">` : `<img src="img/stage2/${img}.webp" alt="" loading="lazy">`}</a><h3>${h}</h3><div class="pk-l">${ids.map(sub).join('')}</div></div>`;
@@ -47,7 +46,7 @@ window.ACC_HOME = (() => {
     <section class="official dark" aria-label="${L.officialLabel}"><div class="official-row">${x.official}</div></section>
     <section class="cover" aria-labelledby="coverH">
       <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/cover/kb_m-s.webp 540w, img/cover/kb_m.webp 1080w" sizes="100vw"><img class="cover-pic" src="img/cover/kb_d.webp" srcset="img/cover/kb_d-s.webp 1200w, img/cover/kb_d.webp 2400w" sizes="100vw" alt="${L.coverAlt}" fetchpriority="high"></picture>
-      <div class="cover-text"><img class="cover-logo" src="img/logo-cover.webp" alt="" width="640" height="387"><h1 id="coverH">${L.mast.map(w => `<span>${esc(w)}</span>`).join(' ')}</h1><p>${L.slogan}</p><a class="btn" href="${url('/c/43')}">${L.heroCta}</a></div>
+      <div class="cover-text"><img class="cover-logo" src="img/logo-cover.webp" alt="" width="640" height="387"><h1 id="coverH">${L.mast.map(w => `<span>${esc(w)}</span>`).join(' ')}</h1><a class="btn" href="${url('/c/43')}">${L.heroCta}</a></div>
     </section>
     <section class="partners dark" aria-labelledby="partnersH"><h2 class="partners-h" id="partnersH">${L.partnersH}</h2><div class="marquee" aria-hidden="true">${x.partners}</div></section>
     <section class="flag" id="flag" tabindex="-1" aria-roledescription="carousel" aria-label="${L.instruments}">
@@ -67,7 +66,7 @@ window.ACC_HOME = (() => {
     </section>
     <section class="lab" id="lab" aria-label="${L.labLabel}">
       <div class="lab-film" id="labFilm"><picture><source media="(max-aspect-ratio: 1/1)" srcset="${VID}start_m.webp${VER}"><img src="${VID}start_d.webp${VER}" alt="${L.labAlt}" loading="lazy"></picture></div>
-      <div class="lab-text"><h2>${L.labH}</h2><p class="lab-hint m">${L.labHint}</p><p class="lab-slogan">${L.slogan}</p>
+      <div class="lab-text"><h2>${L.labH}</h2><p class="lab-hint m">${L.labHint}</p>
         <div class="lab-cta"><a class="btn" href="${url('/c/3')}">${L.parts}</a><a class="btn ghost" href="${url('/service')}">${L.repair}</a></div></div>
       <p class="lab-hint d" aria-hidden="true">${L.labHint}</p>
       <div class="lab-dots" id="labDots">${N.map((n, i) => `<button type="button" class="hs ${n.side}" data-n="${i}" aria-label="${esc(L.labFly(n.c.name))}"><span>${esc(n.c.name)}</span></button>`).join('')}</div>
@@ -76,12 +75,11 @@ window.ACC_HOME = (() => {
     </section>
     <section class="bento" aria-labelledby="bentoH">
       <div class="t t-e"><h3>${L.adviceH}</h3><p>${L.adviceP}</p><div class="t-cta"><a class="btn" href="tel:+380993339890">${L.phoneShow}</a><a class="btn ghost" href="${url('/contacts')}">${L.contacts}</a></div></div>
-      <a class="t t-f" href="${url('/c/48')}">${kom ? `<img src="${esc(x.photo(kom))}" alt="" width="800" height="800" loading="lazy">` : ''}<h3>${esc(cat.get(48)?.name || '')}</h3><p>${goods(count(48))}</p></a>
       <h2 class="bento-h" id="bentoH">${L.ownersH}</h2>
       <a class="t v t-b" href="${url('/service')}">${vid('bellows_macro', 'bellows')}<h3>${L.repairFull}</h3><p>${L.bentoRepair}</p></a>
-      <a class="t v t-b" href="${url('/c/38')}">${vid('keys', 'keys')}<h3>${esc(cat.get(38)?.name || '')}</h3><p>${goods(count(38))}</p></a>
+      <a class="t v t-b" href="${url('/c/38')}">${vid('keys3d', 'keys3d')}<h3>${esc(cat.get(38)?.name || '')}</h3><p>${goods(count(38))}</p></a>
       <a class="t v t-b" href="${url('/c/3')}">${vid('buttons3d', 'buttons3d')}<h3>${L.parts}</h3><p>${L.bentoParts(goods(count(3)))}</p></a>
-      <div class="bento-more">${restCats.map(r => `<a href="${url(`/c/${r.id}`)}">${esc(r.name)} <i>${count(r.id)}</i></a>`).join('')}</div>
+      <a class="t t-f t-wide" href="${url('/c/48')}">${kom ? `<img src="${esc(x.photo(kom))}" alt="" width="800" height="800" loading="lazy">` : ''}<h3>${esc(cat.get(48)?.name || '')}</h3><p>${goods(count(48))}</p></a>
     </section>`;
   }
 
@@ -116,7 +114,7 @@ window.ACC_HOME = (() => {
       const isLite = () => {
         if (lite !== null) return lite;
         if (net.saveData || /2g|3g/.test(net.effectiveType || '')) return lite = true;
-        if (net.downlink) return lite = net.downlink < 4;
+        if (net.downlink) return lite = net.downlink < 1.5;   // Chrome занижує оцінку на першому заході; легка копія лише для справді повільного
         const r = performance.getEntriesByType('resource').find(e => /start_[dm]\.webp/.test(e.name)), ms = r ? r.responseEnd - r.requestStart : 0;
         return lite = !!(r && r.transferSize && ms > 120 && r.transferSize / ms < 200);
       };
